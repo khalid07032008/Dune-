@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/mint/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130e22">
+  <meta name="description" content="Mint a Dune Fennec on Robinhood Chain. One free mint per wallet, with paid mint batches available.">
+  <title>Dune Fennec · Mint</title>
+  <link rel="icon" href="assets/fennec-1.webp">
+  <link rel="stylesheet" href="mint.css">
+  <script src="mint-config.js" defer></script>
+  <script src="mint-selectors.js" defer></script>
+  <script src="mint.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-row">
+      <a class="brand" href="/" aria-label="Dune Fennec collection">
+        <img src="assets/fennec-1.webp" alt="" width="36" height="36">
+        <span>DUNE<br>FENNEC</span>
+      </a>
+      <div class="header-actions">
+        <span class="network"><span class="network-mark" aria-hidden="true"></span><span id="network-name">Robinhood Chain</span></span>
+        <button class="button outline" id="connect" type="button">Connect wallet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <div class="mint-layout">
+      <section class="collection" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">MINT A<br><em>FENNEC</em></h1>
+          <p class="lead">5,555 pixel fennecs on Robinhood Chain.</p>
+        </div>
+        <div class="scene" aria-label="Collection artwork">
+          <div class="pixel-moon" aria-hidden="true"></div>
+          <div class="pixel-star star-one" aria-hidden="true"></div>
+          <div class="pixel-star star-two" aria-hidden="true"></div>
+          <div class="pixel-star star-three" aria-hidden="true"></div>
+          <div class="dunes" aria-hidden="true"></div>
+          <div class="art-frame art-back left"><img src="assets/fennec-2.webp" alt="" width="256" height="256"></div>
+          <div class="art-frame art-back right"><img src="assets/fennec-3.webp" alt="" width="256" height="256"></div>
+          <figure class="art-frame art-front">
+            <img src="assets/fennec-1.webp" alt="Golden pixel fennec wearing a crescent crown and teal scarf" width="256" height="256">
+            <figcaption>Dune Fennec</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="mint-panel" aria-labelledby="mint-title">
+        <div class="panel-heading">
+          <h2 id="mint-title">Free Mint <span class="percentage">62%</span></h2>
+          <span class="sale-state" id="sale-state"><span aria-hidden="true"></span><b>Preview</b></span>
+        </div>
+        <div class="mint-progress">
+          <div class="progress-heading"><span id="progress-label">Total minted</span><strong id="minted-count">— / 5,555</strong></div>
+          <progress id="mint-progress" aria-labelledby="progress-label" aria-valuetext="Minted count unavailable in preview" max="5555" value="0"></progress>
+        </div>
+        <div class="pool">
+          <div class="pool-heading"><span>One free mint per wallet</span><span id="pool-count">3,444 free NFTs</span></div>
+          <p>Claim yours while the free allocation lasts. Each additional mint costs <strong>0.00017 ETH</strong>.</p>
+          <p id="reveal-note" hidden>Minted tokens show placeholder artwork until the collection is revealed.</p>
+        </div>
+        <div class="quantity">
+          <div class="quantity-heading"><span id="quantity-label">Quantity</span><span id="paid-count" hidden></span></div>
+          <div class="quantities" role="group" aria-labelledby="quantity-label">
+            <button data-quantity="1" type="button" aria-pressed="true">1</button>
+            <button data-quantity="2" type="button" aria-pressed="false">2</button>
+            <button data-quantity="5" type="button" aria-pressed="false">5</button>
+            <button data-quantity="10" type="button" aria-pressed="false">10</button>
+            <button data-quantity="50" type="button" aria-pressed="false">50</button>
+          </div>
+        </div>
+        <div class="total"><div><span id="quote">1 free if eligible</span><small>Network gas billed separately</small></div><strong id="total">0 ETH</strong></div>
+        <button class="button primary mint-action" type="button" id="mint-action" disabled>Mint unavailable</button>
+        <p class="status" id="status" role="status">Minting opens when the collection contract is connected.</p>
+        <a id="transaction" target="_blank" rel="noopener noreferrer" hidden>View transaction</a>
+        <noscript><p class="status">Enable JavaScript to use the mint.</p></noscript>
+      </section>
+    </div>
+
+    <section class="allocation" aria-label="Collection details">
+      <div><span>Total supply</span><strong>5,555</strong></div>
+      <div><span>Network</span><strong id="stats-network">Robinhood Chain</strong></div>
+      <div><strong>Free Mint</strong></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Dune Fennec</span><a href="https://x.com/DuneFennecc" rel="noopener noreferrer" target="_blank">Follow on X</a><a id="contract-link" target="_blank" rel="noopener noreferrer" hidden>View contract</a></footer>
+  <dialog id="wallet-picker" aria-labelledby="wallet-picker-title">
+    <h2 id="wallet-picker-title">Choose a wallet</h2>
+    <div id="wallet-options"></div>
+    <form method="dialog"><button class="button outline" type="submit">Cancel</button></form>
+  </dialog>
+</body>
+</html>
